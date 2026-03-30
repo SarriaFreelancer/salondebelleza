@@ -1,0 +1,146 @@
+A continuación tienes los comandos exactos, en orden y sin ambigüedades, para montar el frontend con Next.js + TypeScript + Tailwind dentro de tu proyecto salon-system/frontend.
+
+No incluye Firebase y queda listo para consumir tu backend con MySQL.
+
+1. Crear la carpeta del proyecto
+
+Desde la raíz de tu repositorio:
+
+mkdir salon-system
+cd salon-system
+mkdir frontend
+cd frontend
+
+
+(Si la carpeta ya existe, entra directamente a frontend)
+
+2. Crear el proyecto Next.js (App Router)
+
+Ejecuta:
+
+npx create-next-app@latest .
+
+
+Cuando el instalador pregunte, responde exactamente así:
+
+✔ Would you like to use TypeScript?            Yes
+✔ Would you like to use ESLint?                Yes
+✔ Would you like to use Tailwind CSS?          Yes
+✔ Would you like to use `src/` directory?      Yes
+✔ Would you like to use App Router?             Yes
+✔ Would you like to customize the import alias? Yes
+✔ What import alias would you like?             @/*
+
+
+Esto es clave para que funcionen imports como:
+
+import { Button } from '@/components/ui/button';
+
+3. Instalar dependencias que usa tu código
+
+Una vez termine la instalación:
+
+npm install
+
+
+Instala las librerías que ya estás usando:
+
+npm install axios lucide-react recharts date-fns
+
+
+Instala shadcn/ui:
+
+npx shadcn@latest init
+
+
+Responde:
+
+✔ Style: Default
+✔ Base color: Neutral
+✔ CSS variables: Yes
+✔ Tailwind config: tailwind.config.ts
+✔ Import alias: @/
+
+4. Instalar componentes shadcn usados
+
+Ejecuta uno por uno:
+
+npx shadcn@latest add button
+npx shadcn@latest add card
+npx shadcn@latest add input
+npx shadcn@latest add textarea
+npx shadcn@latest add avatar
+npx shadcn@latest add skeleton
+npx shadcn@latest add label
+npx shadcn@latest add chart
+
+5. Limpiar archivos de ejemplo
+
+Elimina:
+
+rm -rf src/app/page.tsx
+rm -rf src/app/globals.css
+
+
+Crea de nuevo:
+
+touch src/app/globals.css
+
+
+Y asegúrate de que globals.css tenga:
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+6. Crear carpetas base del proyecto
+mkdir -p src/components/{ui,layout,public,icons}
+mkdir -p src/hooks
+mkdir -p src/contexts
+mkdir -p src/lib
+mkdir -p src/app/{login,dashboard}
+mkdir -p src/app/\(public\)
+
+7. Variables de entorno
+
+Crea el archivo:
+
+touch .env.local
+
+
+Ejemplo:
+
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+
+8. Ejecutar el frontend
+npm run dev
+
+
+Abre:
+
+http://localhost:3000
+
+9. Verificación rápida
+
+Si esto funciona, entonces:
+
+Imports con @/ funcionan
+
+Tailwind está activo
+
+Shadcn está listo
+
+App Router está activo
+
+Estructura compatible con Home / Login / Dashboard
+
+IMPORTANTE (decisión correcta)
+
+✔ No necesitas Vite
+✔ No necesitas Firebase
+✔ Next.js encaja perfecto con tu arquitectura
+✔ Backend seguirá 100% separado
+
+
+
+npm install -D tailwindcss postcss autoprefixer

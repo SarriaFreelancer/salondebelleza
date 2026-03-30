@@ -1,0 +1,166 @@
+ESTRUCTURA GENERAL DEL REPOSITORIO
+salon-system/
+├── frontend/                 # Next.js (App Router)
+├── backend/                  # Node.js + Express + MySQL
+├── README.md
+└── .gitignore
+
+FRONTEND
+Next.js 14+ – App Router – TypeScript – Tailwind – Shadcn/UI
+frontend/
+├── public/
+│   ├── images/
+│   └── favicon.ico
+│
+├── src/
+│   ├── app/
+│   │   ├── (public)/
+│   │   │   ├── page.tsx                # Home
+│   │   │   └── layout.tsx              # Layout público
+│   │   │
+│   │   ├── login/
+│   │   │   └── page.tsx                # Login admin
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── layout.tsx              # Layout admin
+│   │   │   ├── page.tsx                # Dashboard principal
+│   │   │   ├── appointments/
+│   │   │   │   └── page.tsx
+│   │   │   ├── services/
+│   │   │   │   └── page.tsx
+│   │   │   ├── stylists/
+│   │   │   │   └── page.tsx
+│   │   │   └── users/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── api/                        # (opcional) Route handlers
+│   │   │   └── auth/route.ts           # proxy login (opcional)
+│   │   │
+│   │   ├── layout.tsx                  # Root layout
+│   │   ├── globals.css
+│   │
+│   ├── components/
+│   │   ├── ui/                         # shadcn/ui
+│   │   ├── layout/
+│   │   │   ├── Header.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   └── DashboardHeader.tsx
+│   │   │
+│   │   ├── public/
+│   │   │   ├── PublicBookingForm.tsx
+│   │   │   └── HeroSection.tsx
+│   │   │
+│   │   └── icons/
+│   │       └── index.tsx               # Logo, iconos custom
+│
+│   ├── hooks/
+│   │   ├── use-auth.ts                 # Login / logout (JWT)
+│   │   ├── use-services.ts
+│   │   ├── use-stylists.ts
+│   │   ├── use-appointments.ts
+│   │   └── use-users.ts
+│
+│   ├── contexts/
+│   │   └── AuthContext.tsx
+│
+│   ├── lib/
+│   │   ├── api.ts                      # Axios config
+│   │   ├── auth.ts                     # Helpers JWT
+│   │   ├── routes.ts
+│   │   ├── types.ts
+│   │   └── utils.ts
+│
+│   ├── middleware.ts                   # Protección dashboard
+│   └── env.d.ts
+│
+├── tailwind.config.ts
+├── postcss.config.js
+├── tsconfig.json
+├── next.config.js
+└── package.json
+
+PRINCIPIOS DEL FRONTEND
+
+✔ No toca MySQL
+✔ No lógica de negocio
+✔ Todo pasa por API REST
+✔ JWT para auth
+✔ Layouts separados (public / admin)
+
+BACKEND
+Node.js – Express – TypeScript – MySQL – JWT
+backend/
+├── src/
+│   ├── config/
+│   │   ├── database.ts          # Pool MySQL
+│   │   ├── env.ts
+│   │   └── cors.ts
+│
+│   ├── controllers/
+│   │   ├── auth.controller.ts
+│   │   ├── users.controller.ts
+│   │   ├── services.controller.ts
+│   │   ├── stylists.controller.ts
+│   │   └── appointments.controller.ts
+│
+│   ├── routes/
+│   │   ├── auth.routes.ts
+│   │   ├── users.routes.ts
+│   │   ├── services.routes.ts
+│   │   ├── stylists.routes.ts
+│   │   └── appointments.routes.ts
+│
+│   ├── services/
+│   │   ├── auth.service.ts
+│   │   ├── user.service.ts
+│   │   ├── service.service.ts
+│   │   ├── stylist.service.ts
+│   │   └── appointment.service.ts
+│
+│   ├── models/
+│   │   ├── user.model.ts
+│   │   ├── service.model.ts
+│   │   ├── stylist.model.ts
+│   │   └── appointment.model.ts
+│
+│   ├── middlewares/
+│   │   ├── auth.middleware.ts      # JWT
+│   │   ├── role.middleware.ts      # Admin
+│   │   └── error.middleware.ts
+│
+│   ├── utils/
+│   │   ├── jwt.ts
+│   │   ├── password.ts
+│   │   └── validator.ts
+│
+│   ├── app.ts
+│   └── server.ts
+│
+├── prisma/ (opcional)
+│   └── schema.prisma
+│
+├── .env
+├── tsconfig.json
+├── package.json
+└── README.md
+
+PRINCIPIOS DEL BACKEND
+
+✔ MySQL como única fuente
+✔ JWT + roles
+✔ Validación estricta
+✔ API REST clara
+✔ Escalable y mantenible
+
+PUERTOS Y FLUJO
+Frontend (Next.js) → http://localhost:3000
+Backend (API)     → http://localhost:3001
+MySQL             → 3306
+
+CONCLUSIÓN FINAL
+
+✔ Esta estructura ES VIABLE
+✔ Encaja con tu Home, Login y Dashboard
+✔ Elimina Firebase correctamente
+✔ Lista para producción
